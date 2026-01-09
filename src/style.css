@@ -1,0 +1,78 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
+@import "tailwindcss";
+
+
+@theme {
+  /* Colors */
+  --color-primary: #8B5CF6;
+  --color-brand-black: #0A0A0A;
+  --color-brand-card: #1B1A1C;
+  --color-brand-gray: #A3A3A3;
+  --color-brand-green: #00C950;
+  /* Font */
+  --font-inter: 'Inter', sans-serif;
+}
+
+@layer base {
+  html {
+    @apply scroll-smooth
+  }
+
+  body {
+    @apply font-inter overflow-x-hidden bg-brand-black text-white;
+  }
+
+  button {
+    @apply cursor-pointer;
+  }
+}
+
+@utility container-base {
+  @apply max-w-292 mx-auto px-4;
+}
+
+@utility flex-main-center {
+  @apply flex justify-center items-center;
+}
+
+@utility gradient-logo {
+  background: linear-gradient(180deg, #8B5CF6 0%, #A855F7 100%);
+}
+
+@utility gradient-user__card {
+  background: linear-gradient(135deg, rgba(139, 92, 246, 0.3) 0%, rgba(139, 92, 246, 0.1) 100%);
+}
+
+@utility gradient-button {
+  box-shadow: 0px 0px 120px 0px #8B5CF666;
+  box-shadow: 0px 0px 80px 0px #8B5CF699;
+  box-shadow: 0px 0px 40px 0px #8B5CF6CC;
+}
+
+@utility gradient-navigation__btn {
+  box-shadow: 0px 0px 40px 0px #8B5CF6CC;
+}
+
+@utility gradient-empty {
+  background: linear-gradient(135deg, rgba(139, 92, 246, 0.3) 0%, rgba(139, 92, 246, 0.2) 50%, rgba(168, 85, 247, 0.3) 100%);
+}
+
+@utility gradient-empty__more {
+  box-shadow: 0px 0px 120px 0px #8B5CF666;
+
+  box-shadow: 0px 0px 80px 0px #8B5CF699;
+
+  box-shadow: 0px 0px 40px 0px #8B5CF6CC;
+}
+
+@utility hover-primary {
+  @apply transition duration-300 hover:bg-primary/85;
+}
+
+@utility hero-main-gradient {
+  background: linear-gradient(180deg, rgba(139, 92, 246, 0.5) 0%, rgba(0, 0, 0, 0) 50%, rgba(139, 92, 246, 0.5) 100%);
+}
+
+#review .swiper-button-disabled {
+  @apply opacity-50 cursor-not-allowed
+}
