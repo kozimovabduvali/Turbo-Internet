@@ -12,16 +12,16 @@ import LightningIcon from '../assets/icons/lightning.svg';
       <!-- left -->
       <div class="w-full max-w-131.5">
         <h1 class="text-[42px]/[52px] lg:text-[52px]/[62px] mb-4">
-          Ваш интернет будет работать <br>
+          Your internet will work <br>
           <span class="text-gradient">
-            быстро и стабильно
+            fast and stable
           </span>
         </h1>
 
         <p class="text-brand-gray text-lg mb-8">
-          Включите ускоритель YouTube и соцсетей за 1 минуту
+         Enable YouTube and Social Media Accelerator in 1 Minute
         </p>
-        <ButtonPrimary title="Купить Турбо Интернет" />
+        <ButtonPrimary title="Buy Turbo Internet" />
       </div>
       <!-- Right -->
       <div>

@@ -1,10 +1,31 @@
+<script setup>
+import ButtonPrimary from './ui/ButtonPrimary.vue'
+import HeadingBlock from './ui/HeadingBlock.vue'
+import StarIcon from './ui/StarIcon.vue'
+
+import { Swiper, SwiperSlide } from 'swiper/vue'
+import { Navigation } from 'swiper/modules'
+
+import 'swiper/css'
+import 'swiper/css/navigation'
+import '../style.css'
+
+import { useReviews } from '../composables/useReviews'
+import ReviewSkeleton from './ui/ReviewSkeleton.vue'
+
+const modules = [Navigation]
+const { reviews, loading, error } = useReviews()
+</script>
+
+
+
 <template>
   <section id="review" class="py-10 md:py-15 lg:py-20 overflow-x-hidden">
     <div class="container-base">
       <div class="text-center w-full max-w-158.5 mx-auto mb-8">
-        <HeadingBlock tittle="84 % наших пользователей рекомендуют сервис друзьям" class="mb-4" />
+        <HeadingBlock tittle="84% of our users recommend the service to their friends" class="mb-4" />
         <p class="text-brand-gray text-[17px]/6">
-          Турбо Интернет, который ускоряет видео и делает интернет стабильным
+          Turbo Internet, which speeds up video and makes the Internet stable
         </p>
       </div>
       <div>
@@ -17,12 +38,24 @@
           640: { slidesPerView: 2 },
           1024: { slidesPerView: 2.5 }
         }" class="mb-8 !overflow-visible">
-          <SwiperSlide v-for="review in reviews" :key="review.id">
+          <!-- LOADING -->
+          <SwiperSlide v-if="loading" v-for="i in 3" :key="'s-' + i">
+            <ReviewSkeleton />
+          </SwiperSlide>
+          <!-- ERROR -->
+          <SwiperSlide v-else-if="error">
+            <div class="text-center text-red-400 p-6">
+              {{ error }}
+            </div>
+          </SwiperSlide>
+
+          <!-- DATA -->
+          <SwiperSlide v-else v-for="review in reviews" :key="review.id">
             <div class="bg-brand-card border border-primary/40 overflow-hidden rounded-2xl p-6 min-h-55.75">
               <div class="flex items-center gap-2 mb-4">
                 <div
                   class="shrink-0 flex items-center justify-center size-12 border border-primary/40 rounded-full gradient-user__card">
-                  <img :src="review.img" alt="icon" />
+                  <img :src="review.img" alt="icon" class="size-6 object-cover rounded-full" />
                 </div>
                 <div>
                   <h3 class="text-lg">
@@ -65,58 +98,8 @@
 
       </div>
       <div class="w-full max-w-55 mx-auto">
-        <ButtonPrimary title="Купить Турбо Интернет" />
+        <ButtonPrimary title="Buy Turbo Internet" />
       </div>
     </div>
   </section>
 </template>
-<script setup>
-import ButtonPrimary from './ui/ButtonPrimary.vue'
-import HeadingBlock from './ui/HeadingBlock.vue'
-import StarIcon from './ui/StarIcon.vue'
-import userImage from '../assets/icons/review-user.svg'
-
-import { Swiper, SwiperSlide } from 'swiper/vue'
-import { Navigation } from 'swiper/modules'
-
-import 'swiper/css'
-import 'swiper/css/navigation'
-import '../style.css'
-
-const modules = [Navigation]
-
-const reviews = [
-  {
-    id: 1,
-    img: userImage,
-    name: 'Евгения',
-    date: '5 ноября, 2024',
-    rating: 5,
-    text: 'Хороший сервис, всё работает быстро. Купила для семьи, чтобы всегда была связь'
-  },
-  {
-    id: 2,
-    img: userImage,
-    name: 'Александр',
-    date: '12 ноября, 2024',
-    rating: 5,
-    text: 'Интернет стал стабильнее, видео больше не тормозит. Очень доволен'
-  },
-  {
-    id: 3,
-    img: userImage,
-    name: 'Мария',
-    date: '20 ноября, 2024',
-    rating: 4,
-    text: 'Хорошее решение для мобильного интернета, особенно в дороге'
-  },
-  {
-    id: 4,
-    img: userImage,
-    name: 'Иван',
-    date: '2 декабря, 2024',
-    rating: 5,
-    text: 'Подключил за пару минут, работает отлично'
-  }
-]
-</script>

@@ -11,11 +11,11 @@
           </svg>
         </div>
         <p class="text-lg">
-          Турбо Интернет
+          Turbo Internet
         </p>
       </a>
 
-      <ButtonPrimary title="Купить" size="sm"/>
+      <ButtonPrimary title="Buy" size="sm"/>
     </nav>
   </header>
 </template>

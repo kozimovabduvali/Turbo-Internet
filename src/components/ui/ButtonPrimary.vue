@@ -19,7 +19,7 @@ const baseClass =
   'w-full md:w-max font-medium inline-flex items-center justify-center transition duration-200'
 
 const sizeClass = {
-  sm: 'min-h-8.5 rounded-md px-4 py-2',
+  sm: 'min-w-20 min-h-8.5 rounded-md px-4 py-2',
   md: 'min-h-15 rounded-2xl py-4.25 px-5',
 }[props.size ?? 'md']
 

@@ -5,7 +5,7 @@ import HeadingBlock from './ui/HeadingBlock.vue';
 <template>
   <section class="hero-main-gradient py-10 md:py-15 lg:py-20">
     <div class="container-base">
-      <HeadingBlock tittle="Что вы получаете?" />
+      <HeadingBlock tittle="What do you get?" />
     </div>
   </section>
 </template>
