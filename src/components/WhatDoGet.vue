@@ -1,5 +1,5 @@
 <script setup>
-import HeadingBlock from './ui/HeadingBlock.vue';
+import HeadingBlock from './shared/HeadingBlock.vue';
 
 </script>
 <template>

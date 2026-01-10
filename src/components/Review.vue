@@ -1,7 +1,7 @@
 <script setup>
 import ButtonPrimary from './ui/ButtonPrimary.vue'
-import HeadingBlock from './ui/HeadingBlock.vue'
-import StarIcon from './ui/StarIcon.vue'
+import HeadingBlock from './shared/HeadingBlock.vue'
+import StarIcon from './Icons/StarIcon.vue'
 
 import { Swiper, SwiperSlide } from 'swiper/vue'
 import { Navigation } from 'swiper/modules'
@@ -39,7 +39,7 @@ const { reviews, loading, error } = useReviews()
           1024: { slidesPerView: 2.5 }
         }" class="mb-8 !overflow-visible">
           <!-- LOADING -->
-          <SwiperSlide v-if="loading" v-for="i in 3" :key="'s-' + i">
+          <SwiperSlide v-if="loading" v-for="i in 5" :key="'s-' + i">
             <ReviewSkeleton />
           </SwiperSlide>
           <!-- ERROR -->

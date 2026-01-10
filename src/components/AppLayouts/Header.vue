@@ -15,11 +15,11 @@
         </p>
       </a>
 
-      <ButtonPrimary title="Buy" size="sm"/>
+      <ButtonPrimary title="Buy" size="sm" class="max-w-20" />
     </nav>
   </header>
 </template>
 <script setup>
-import ButtonPrimary from './ui/ButtonPrimary.vue';
+import ButtonPrimary from '../ui/ButtonPrimary.vue';
 
 </script>
